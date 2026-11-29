@@ -60,4 +60,6 @@ Rampify.ready.then((user) => {
     else if (acc && acc.dataset.action === 'next') { pagina++; cargarLista(); }
   });
   cargarLista();
+
+  window.addEventListener('rampify:evento', () => cargarLista());
 });

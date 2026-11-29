@@ -1,7 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
-const db = require('../DB/database');
+const { emitir } = require('../Services/websocket');
 const { correoValido, nombreValido, contrasenaValida } = require('../Services/validar');
 const { emitirToken, requireMobileAuth } = require('../Services/mobileAuth');
 
@@ -141,6 +141,7 @@ router.post('/reportes', userAuth, async (req, res, next) => {
       await conn.query('INSERT INTO imagen_reporte (id_reporte, imagen, tipo_mime) VALUES (?, ?, ?)', [insertado.insertId, Buffer.from(base64, 'base64'), b.imagen_tipo]);
     }
     await conn.commit();
+    emitir('reporte_nuevo', `Nuevo reporte ${folio}`, { id: insertado.insertId, folio });emitir('reporte_nuevo', `Nuevo reporte ${folio}`, { id: insertado.insertId, folio });
     res.status(201).json({ ok: true, id: insertado.insertId, folio });
   } catch (error) {
     try { await conn.rollback(); } catch {}
@@ -237,6 +238,7 @@ router.post('/reportes/:id/solicitud-eliminacion', userAuth, async (req, res, ne
     const [pendientes] = await db.query("SELECT 1 FROM solicitud_eliminacion_reporte WHERE id_reporte = ? AND id_usuario = ? AND estado = 'Pendiente'", [id, req.usuario.id]);
     if (pendientes[0]) return fail(res, 409, 'REQUEST_PENDING');
     await db.query("INSERT INTO solicitud_eliminacion_reporte (id_reporte, id_usuario, motivo, estado, fecha_solicitud) VALUES (?, ?, ?, 'Pendiente', NOW())", [id, req.usuario.id, motivo]);
+    emitir('solicitud_eliminacion', 'Nueva solicitud de eliminación de un reporte', { id }, ['Administrador del sistema']);
     res.status(201).json({ ok: true });
   } catch (error) { next(error); }
 });

@@ -51,5 +51,7 @@ Rampify.ready.then(async (user) => {
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); cargar(); });
   $('[data-action="reset-filtros"]').addEventListener('click', () => { form.reset(); form.elements.desde.value = form.elements.hasta.value = ''; cargar(); });
-  cargar();                                                           // al abrir: últimos 30 días (lo calcula el servidor)
+  cargar();
+  
+  window.addEventListener('rampify:evento', () => cargar());                                                          // al abrir: últimos 30 días (lo calcula el servidor)
 });

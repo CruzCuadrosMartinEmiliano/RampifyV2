@@ -112,4 +112,6 @@ Rampify.ready.then((user) => {
     else if (acc && acc.dataset.action === 'reset-filtros') { fFiltros.reset(); pagina = 1; cargarLista(); }
   });
   cargarLista();
+
+  window.addEventListener('rampify:evento', () => cargarLista());
 });

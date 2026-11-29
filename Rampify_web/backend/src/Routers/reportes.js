@@ -1,6 +1,7 @@
 // /api/reportes — RF_10 Consultar · RF_11 Actualizar estado (Empleado) · RF_13 Rechazar (Administrador)
 const express = require('express');
 const db = require('../DB/database');
+const { emitir } = require('../Services/websocket');
 const { requireAuth } = require('../Services/sesion');
 const { transaccion, eliminarReporte } = require('../Services/eliminacion');
 const router = express.Router();
@@ -87,6 +88,7 @@ async function cambiarEstado(req, res, next, reglas) {
     await conn.query(`INSERT INTO bitacora (id_usuario, id_rol, accion, entidad, id_entidad, detalle) VALUES (?, ?, ?, 'reporte', ?, ?)`,
       [req.usuario.id, ROL_ID[req.usuario.rol], accion, id, `Estado ${r.estado} → ${nuevo}`]);
     await conn.commit();
+    emitir('reporte_estado', `El reporte #${id} cambió de estado`, { id, estado: nuevo });
     res.json({ ok: true });
   } catch (e) { await conn.rollback(); next(e); } finally { conn.release(); }
 }
