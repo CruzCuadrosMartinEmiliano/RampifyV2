@@ -5,11 +5,6 @@
     <string name="app_language">Idioma de la aplicación</string>
     <string name="spanish">Español</string>
     <string name="english">Inglés</string>
-    <string name="current_email">Correo: %1$s</string>
-    <string name="current_email_placeholder">Correo: usuario@correo.com</string>
-    <string name="change_email">Cambiar correo</string>
-    <string name="new_email">Nuevo correo</string>
-    <string name="save_email">Guardar correo</string>
     <string name="change_password">Cambiar contraseña</string>
     <string name="current_password">Contraseña actual</string>
     <string name="new_password_minimum">Nueva contraseña (mínimo 8)</string>
@@ -18,9 +13,10 @@
     <string name="deletion_pending">Tienes una solicitud de eliminación pendiente.</string>
     <string name="cancel_account_deletion">Cancelar eliminación de cuenta</string>
     <string name="request_account_deletion">Solicitar eliminación de cuenta</string>
-    <string name="email_update_failed">No se pudo actualizar el correo</string>
-    <string name="email_updated">Correo actualizado</string>
     <string name="password_updated">Contraseña actualizada</string>
+    <string name="password_same_as_current">La nueva contraseña debe ser diferente a la actual</string>
+    <string name="session_expired">Tu sesión venció. Inicia sesión de nuevo.</string>
+    <string name="password_change_failed">No se pudo cambiar la contraseña. Intenta de nuevo.</string>
     <string name="logout_title">¿Cerrar sesión?</string>
     <string name="logout_message">Volverás a la pantalla de inicio.</string>
     <string name="delete_account_title">¿Solicitar eliminación de cuenta?</string>
@@ -76,14 +72,7 @@
     <string name="user">Usuario</string>
     <string name="citizen_mexico_city">Ciudadano · Ciudad de México</string>
     <string name="view_settings">Configuración de vista</string>
-    <string name="notification_settings">Configuración de notificaciones</string>
     <string name="about_app">Acerca de la app</string>
-    <string name="notifications">Notificaciones</string>
-    <string name="notification_intro">Elige qué avisos quieres recibir.</string>
-    <string name="notify_report_status">Cambios de estado de mis reportes</string>
-    <string name="notify_nearby_reports">Nuevos reportes cercanos</string>
-    <string name="notify_request_response">Respuesta a mis solicitudes</string>
-    <string name="notify_app_updates">Novedades de la aplicación</string>
     <string name="history">Historial</string>
     <string name="history_intro">Consulta y da seguimiento a tus reportes.</string>
     <string name="filter_by_status">Filtrar por estado</string>
@@ -113,6 +102,8 @@
     <string name="account_locked">Cuenta bloqueada por 15 minutos</string>
     <string name="server_unavailable">No fue posible conectar con el servidor</string>
     <string name="invalid_credentials">Correo o contraseña incorrectos</string>
+    <string name="account_inactive">La cuenta no está activa. Contacta con soporte.</string>
+    <string name="login_server_error">Respuesta del servidor: HTTP %1$d (%2$s). Intenta de nuevo más tarde.</string>
     <string name="select_issue_type">Selecciona el tipo de falla</string>
     <string name="add_evidence_photo">Añade una fotografía de evidencia</string>
     <string name="issue_type_load_failed">No se pudo cargar el tipo de falla</string>
@@ -134,7 +125,7 @@
     <string name="tell_us_reason">Cuéntanos el motivo</string>
     <string name="feature_coming_soon">%1$s: próximamente</string>
     <string name="report_location">Ubicación reportada</string>
-    <string name="mexico_city">Ciudad de México</string>
+    <string name="report_coordinates">Coordenadas del reporte (%1$.5f, %2$.5f)</string>
     <string name="password_required">Escribe una contraseña</string>
     <string name="report_send_failed">No se pudo enviar el reporte</string>
     <string name="request_send_failed">No se pudo enviar la solicitud</string>

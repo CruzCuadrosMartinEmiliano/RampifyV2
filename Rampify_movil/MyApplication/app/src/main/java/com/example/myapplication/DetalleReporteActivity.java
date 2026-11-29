@@ -69,7 +69,8 @@ public class DetalleReporteActivity extends AppCompatActivity {
     private void mostrarDatos() {
         tvTipo.setText(reporte.getTipo());
         tvFolio.setText(getString(R.string.folio_label, reporte.getFolio()));
-        tvDireccion.setText(reporte.getDireccion() + " · " + reporte.getZona());
+        tvDireccion.setText(getString(R.string.report_coordinates,
+                reporte.getLat(), reporte.getLng()));
         tvFecha.setText(reporte.getFecha());
         tvDescripcion.setText(reporte.getDescripcion());
         if (reporte.getFotoUri() != null) {
@@ -106,7 +107,7 @@ public class DetalleReporteActivity extends AppCompatActivity {
                             detalle.optString("estado", reporte.getEstado()),
                             detalle.optString("direccion", getString(R.string.report_location)),
                             detalle.optString("fecha", reporte.getFecha()),
-                            getString(R.string.mexico_city),
+                            "",
                             detalle.optDouble("latitud", reporte.getLat()),
                             detalle.optDouble("longitud", reporte.getLng()),
                             reporte.getFotoUri());

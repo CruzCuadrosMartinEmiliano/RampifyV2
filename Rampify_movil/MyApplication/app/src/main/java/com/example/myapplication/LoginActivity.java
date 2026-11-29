@@ -51,8 +51,17 @@ public class LoginActivity extends AppCompatActivity {
                                 Toast.makeText(LoginActivity.this, R.string.account_locked, Toast.LENGTH_LONG).show();
                             } else if (status == 0) {
                                 Toast.makeText(LoginActivity.this, R.string.server_unavailable, Toast.LENGTH_LONG).show();
+                            } else if (status == 403) {
+                                Toast.makeText(LoginActivity.this,
+                                        R.string.account_inactive, Toast.LENGTH_LONG).show();
+                            } else if (status == 401) {
+                                Toast.makeText(LoginActivity.this,
+                                        R.string.invalid_credentials, Toast.LENGTH_SHORT).show();
                             } else {
-                                Toast.makeText(LoginActivity.this, R.string.invalid_credentials, Toast.LENGTH_SHORT).show();
+                                String errorCode = data.optString("code", "UNKNOWN");
+                                Toast.makeText(LoginActivity.this,
+                                        getString(R.string.login_server_error, status, errorCode),
+                                        Toast.LENGTH_LONG).show();
                             }
                         }));
             }

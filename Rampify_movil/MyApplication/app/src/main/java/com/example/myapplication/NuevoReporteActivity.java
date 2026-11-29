@@ -49,8 +49,8 @@ public class NuevoReporteActivity extends AppCompatActivity {
     private TextView tvUbicacion;
     private LocationManager locationManager;
     private Uri fotoUri;
-    private double lat = 19.4326;
-    private double lng = -99.1332;
+    private double lat = Double.NaN;
+    private double lng = Double.NaN;
     private int typeId;
     private final List<Integer> typeIds = new ArrayList<>();
 
@@ -101,6 +101,11 @@ public class NuevoReporteActivity extends AppCompatActivity {
     }
 
     private boolean datosValidos() {
+        if (!Double.isFinite(lat) || !Double.isFinite(lng)) {
+            Toast.makeText(this, R.string.location_unavailable, Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
         boolean valido = true;
 
         if (spTipo.getSelectedItemPosition() == 0) {
@@ -263,8 +268,10 @@ public class NuevoReporteActivity extends AppCompatActivity {
             return;
         }
         Location location = locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER);
-        if (location == null) {
-            location = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+        Location networkLocation = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+        if (networkLocation != null && (location == null
+                || networkLocation.getTime() > location.getTime())) {
+            location = networkLocation;
         }
         actualizarUbicacion(location);
         try {

@@ -3,7 +3,6 @@ package com.example.rampifyv1;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -20,10 +19,10 @@ import androidx.core.os.LocaleListCompat;
 
 public class CuentaActivity extends AppCompatActivity {
 
-    private TextView tvVolver, tvCorreoActual, opCambiarCorreo, opCambiarPassword, opCerrarSesion;
-    private LinearLayout formCorreo, formPassword;
-    private EditText etNuevoCorreo, etPasswordActual, etPasswordNueva;
-    private Button btnGuardarCorreo, btnGuardarPassword, btnEliminarCuenta;
+    private TextView tvVolver, opCambiarPassword, opCerrarSesion;
+    private LinearLayout formPassword;
+    private EditText etPasswordActual, etPasswordNueva;
+    private Button btnGuardarPassword, btnEliminarCuenta;
     private Button btnCancelarEliminacion;
     private TextView tvEstadoEliminacion;
     private AuthRepository authRepository;
@@ -48,24 +47,16 @@ public class CuentaActivity extends AppCompatActivity {
         });
 
         tvVolver = findViewById(R.id.tvVolver);
-        tvCorreoActual = findViewById(R.id.tvCorreoActual);
-        opCambiarCorreo = findViewById(R.id.opCambiarCorreo);
         opCambiarPassword = findViewById(R.id.opCambiarPassword);
         opCerrarSesion = findViewById(R.id.opCerrarSesion);
-        formCorreo = findViewById(R.id.formCorreo);
         formPassword = findViewById(R.id.formPassword);
-        etNuevoCorreo = findViewById(R.id.etNuevoCorreo);
         etPasswordActual = findViewById(R.id.etPasswordActual);
         etPasswordNueva = findViewById(R.id.etPasswordNueva);
-        btnGuardarCorreo = findViewById(R.id.btnGuardarCorreo);
         btnGuardarPassword = findViewById(R.id.btnGuardarPassword);
         btnEliminarCuenta = findViewById(R.id.btnEliminarCuenta);
         btnCancelarEliminacion = findViewById(R.id.btnCancelarEliminacion);
         tvEstadoEliminacion = findViewById(R.id.tvEstadoEliminacion);
         authRepository = new AuthRepository(this);
-        String correoSesion = new RampifyDatabase(this).getEmail();
-        tvCorreoActual.setText(getString(R.string.current_email, correoSesion.isEmpty()
-                ? authRepository.getEmail() : correoSesion));
         actualizarEstadoEliminacion();
 
         tvVolver.setOnClickListener(new View.OnClickListener() {
@@ -75,39 +66,10 @@ public class CuentaActivity extends AppCompatActivity {
             }
         });
 
-        opCambiarCorreo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                alternar(formCorreo);
-                formPassword.setVisibility(View.GONE);
-            }
-        });
-
         opCambiarPassword.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 alternar(formPassword);
-                formCorreo.setVisibility(View.GONE);
-            }
-        });
-
-        btnGuardarCorreo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String correo = etNuevoCorreo.getText().toString().trim();
-                if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-                    etNuevoCorreo.setError(getString(R.string.invalid_email));
-                    return;
-                }
-                if (!authRepository.updateEmail(correo)) {
-                    Toast.makeText(CuentaActivity.this,
-                            getString(R.string.email_update_failed), Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                tvCorreoActual.setText(getString(R.string.current_email, correo));
-                etNuevoCorreo.setText("");
-                formCorreo.setVisibility(View.GONE);
-                Toast.makeText(CuentaActivity.this, R.string.email_updated, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -124,14 +86,31 @@ public class CuentaActivity extends AppCompatActivity {
                     etPasswordNueva.setError(getString(R.string.password_requirements));
                     return;
                 }
-                if (!authRepository.updatePassword(actual, nueva)) {
-                    etPasswordActual.setError(getString(R.string.incorrect_current_password));
-                    return;
-                }
-                etPasswordActual.setText("");
-                etPasswordNueva.setText("");
-                formPassword.setVisibility(View.GONE);
-                Toast.makeText(CuentaActivity.this, R.string.password_updated, Toast.LENGTH_SHORT).show();
+                btnGuardarPassword.setEnabled(false);
+                new ApiClient(CuentaActivity.this).changePassword(actual, nueva,
+                        (ok, status, data) -> runOnUiThread(() -> {
+                            btnGuardarPassword.setEnabled(true);
+                            if (ok) {
+                                etPasswordActual.setText("");
+                                etPasswordNueva.setText("");
+                                formPassword.setVisibility(View.GONE);
+                                Toast.makeText(CuentaActivity.this,
+                                        R.string.password_updated, Toast.LENGTH_SHORT).show();
+                            } else if (status == 403) {
+                                etPasswordActual.setError(
+                                        getString(R.string.incorrect_current_password));
+                            } else if (status == 409) {
+                                etPasswordNueva.setError(getString(R.string.password_same_as_current));
+                            } else if (status == 401) {
+                                Toast.makeText(CuentaActivity.this,
+                                        R.string.session_expired, Toast.LENGTH_LONG).show();
+                            } else {
+                                Toast.makeText(CuentaActivity.this,
+                                        status == 0 ? R.string.server_unavailable
+                                                : R.string.password_change_failed,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        }));
             }
         });
 

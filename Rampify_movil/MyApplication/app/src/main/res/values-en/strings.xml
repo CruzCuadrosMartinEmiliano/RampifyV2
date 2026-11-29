@@ -5,11 +5,6 @@
     <string name="app_language">App language</string>
     <string name="spanish">Spanish</string>
     <string name="english">English</string>
-    <string name="current_email">Email: %1$s</string>
-    <string name="current_email_placeholder">Email: user@example.com</string>
-    <string name="change_email">Change email</string>
-    <string name="new_email">New email</string>
-    <string name="save_email">Save email</string>
     <string name="change_password">Change password</string>
     <string name="current_password">Current password</string>
     <string name="new_password_minimum">New password (minimum 8)</string>
@@ -18,9 +13,10 @@
     <string name="deletion_pending">You have a pending account deletion request.</string>
     <string name="cancel_account_deletion">Cancel account deletion</string>
     <string name="request_account_deletion">Request account deletion</string>
-    <string name="email_update_failed">Could not update email</string>
-    <string name="email_updated">Email updated</string>
     <string name="password_updated">Password updated</string>
+    <string name="password_same_as_current">The new password must be different from the current one</string>
+    <string name="session_expired">Your session expired. Please sign in again.</string>
+    <string name="password_change_failed">Could not change the password. Please try again.</string>
     <string name="logout_title">Log out?</string>
     <string name="logout_message">You will return to the welcome screen.</string>
     <string name="delete_account_title">Request account deletion?</string>
@@ -76,14 +72,7 @@
     <string name="user">User</string>
     <string name="citizen_mexico_city">Citizen · Mexico City</string>
     <string name="view_settings">Display settings</string>
-    <string name="notification_settings">Notification settings</string>
     <string name="about_app">About the app</string>
-    <string name="notifications">Notifications</string>
-    <string name="notification_intro">Choose which notifications you want to receive.</string>
-    <string name="notify_report_status">Status changes to my reports</string>
-    <string name="notify_nearby_reports">New nearby reports</string>
-    <string name="notify_request_response">Responses to my requests</string>
-    <string name="notify_app_updates">App updates</string>
     <string name="history">History</string>
     <string name="history_intro">Review and track your reports.</string>
     <string name="filter_by_status">Filter by status</string>
@@ -113,6 +102,8 @@
     <string name="account_locked">Account locked for 15 minutes</string>
     <string name="server_unavailable">Could not connect to the server</string>
     <string name="invalid_credentials">Incorrect email or password</string>
+    <string name="account_inactive">This account is inactive. Contact support.</string>
+    <string name="login_server_error">Server response: HTTP %1$d (%2$s). Please try again later.</string>
     <string name="select_issue_type">Select an issue type</string>
     <string name="add_evidence_photo">Add an evidence photo</string>
     <string name="issue_type_load_failed">Could not load the issue type</string>
@@ -134,7 +125,7 @@
     <string name="tell_us_reason">Tell us the reason</string>
     <string name="feature_coming_soon">%1$s: coming soon</string>
     <string name="report_location">Reported location</string>
-    <string name="mexico_city">Mexico City</string>
+    <string name="report_coordinates">Report coordinates (%1$.5f, %2$.5f)</string>
     <string name="password_required">Enter a password</string>
     <string name="report_send_failed">Could not submit the report</string>
     <string name="request_send_failed">Could not submit the request</string>

@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class PerfilActivity extends AppCompatActivity {
 
     private TextView tvInicial, tvNombrePerfil;
-    private TextView opCuenta, opVista, opNotificaciones, opAcerca;
+    private TextView opCuenta, opVista, opAcerca;
 
 
     @Override
@@ -23,7 +23,6 @@ public class PerfilActivity extends AppCompatActivity {
         tvNombrePerfil = findViewById(R.id.tvNombrePerfil);
         opCuenta = findViewById(R.id.opCuenta);
         opVista = findViewById(R.id.opVista);
-        opNotificaciones = findViewById(R.id.opNotificaciones);
         opAcerca = findViewById(R.id.opAcerca);
 
         MenuInferior.configurar(this, MenuInferior.PERFIL);
@@ -47,12 +46,6 @@ public class PerfilActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(PerfilActivity.this, VistaActivity.class));
-            }
-        });
-        opNotificaciones.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(PerfilActivity.this, NotificacionesActivity.class));
             }
         });
         opAcerca.setOnClickListener(avisoProximamente("Acerca de"));

@@ -18,7 +18,7 @@ public class Reporte implements Parcelable {
     public static Reporte cercano(int serverId, String folio, String tipo, String descripcion,
                                   String estado, String fecha, double lat, double lng) {
         return new Reporte(serverId, folio, tipo, descripcion, estado,
-                "Ubicación reportada", fecha, "Ciudad de México", lat, lng, null, false);
+                "Ubicación reportada", fecha, "", lat, lng, null, false);
     }
 
     public Reporte(int serverId, String folio, String tipo, String descripcion, String estado,

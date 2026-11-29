@@ -77,11 +77,6 @@
                 style="@style/Rampify.MenuItem" />
 
             <TextView
-                android:id="@+id/opNotificaciones"
-                android:text="@string/notification_settings"
-                style="@style/Rampify.MenuItem" />
-
-            <TextView
                 android:id="@+id/opAcerca"
                 android:text="@string/about_app"
                 style="@style/Rampify.MenuItem" />

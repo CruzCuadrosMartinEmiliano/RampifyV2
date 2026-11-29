@@ -228,7 +228,7 @@ public class MapaActivity extends AppCompatActivity {
                     estado,
                     getString(R.string.report_location),
                     item.optString("fecha", ""),
-                    getString(R.string.mexico_city),
+                    "",
                     lat,
                     lng);
             todos.add(reporte);
@@ -241,10 +241,10 @@ public class MapaActivity extends AppCompatActivity {
             circulo.setStrokeWidth(4.0f);
             mapa.getOverlays().add(circulo);
         }
+        agregarMarcadorUbicacion();
         for (List<Reporte> grupo : agruparReportesCercanos()) {
             agregarMarcadorGrupo(grupo);
         }
-        agregarMarcadorUbicacion();
         mapa.invalidate();
     }
 
@@ -351,6 +351,7 @@ public class MapaActivity extends AppCompatActivity {
         marcadorUbicacion.setIcon(ContextCompat.getDrawable(this, R.drawable.ic_my_location));
         marcadorUbicacion.setTitle(getString(R.string.my_location));
         marcadorUbicacion.setSnippet(getString(R.string.nearby_reports));
+        marcadorUbicacion.setOnMarkerClickListener((clicked, view) -> false);
         mapa.getOverlays().add(marcadorUbicacion);
     }
 
@@ -372,7 +373,7 @@ public class MapaActivity extends AppCompatActivity {
         tvEstado.setText(r.getEstado());
         tvEstado.setBackgroundResource(fondoEstado(r.getEstado()));
         tvEstado.setTextColor(colorTexto(r.getEstado()));
-        tvDireccion.setText(r.getDireccion() + " · " + r.getZona());
+        tvDireccion.setText(getString(R.string.report_coordinates, r.getLat(), r.getLng()));
         tvFecha.setText(r.getFolio() + " · " + r.getFecha());
         cardReporte.setVisibility(android.view.View.VISIBLE);
     }
