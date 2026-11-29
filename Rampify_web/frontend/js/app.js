@@ -42,10 +42,3 @@ Rampify.ready = (async () => {
   actividad();
   return u;
 })();
-
-/* Tiempo real: carga socket.js en las pantallas internas (las que tienen data-role) */
-if (document.body.dataset.role) {
-  const s = document.createElement('script');
-  s.src = document.currentScript.src.replace(/app\.js(\?.*)?$/, 'socket.js');
-  document.head.appendChild(s);
-}

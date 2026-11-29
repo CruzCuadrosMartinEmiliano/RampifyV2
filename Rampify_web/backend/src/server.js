@@ -3,7 +3,6 @@ const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const path = require('path');
-const http = require('http');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -25,7 +24,7 @@ app.use((req, res, next) => { console.log(`[${new Date().toLocaleTimeString()}] 
 // Frontend estático (carpeta frontend/ junto a backend/)
 const FRONTEND_DIR = process.env.FRONTEND_DIR || path.join(__dirname, '..', '..', 'frontend');
 app.use(express.static(FRONTEND_DIR));
-app.get('/', (req, res) => res.redirect('/html/login.html'));
+app.get('/', (req, res) => res.redirect('/html/index.html'));
 app.get('/health', (req, res) => res.json({ ok: true, service: 'rampify-api' }));
 
 app.use('/api/auth', require('./Routers/auth'));
@@ -40,14 +39,10 @@ app.use('/api/usuarios', require('./Routers/usuarios'));
 app.use('/api/denuncias', require('./Routers/denuncias'));
 app.use('/api/perfil', require('./Routers/perfil'));
 app.use('/api/v1', require('./Routers/mobile'));
-app.use('/api/ws', require('./Services/websocket').router);
 
 app.use('/api', (req, res) => res.status(404).json({ ok: false, code: 'NOT_FOUND' }));
 app.use((err, req, res, next) => {
   console.error('Error no manejado COMPLETO:', err); // Cambiar a err para ver toda la traza
   res.status(500).json({ ok: false, code: 'SERVER_ERROR', error: err.message });
 });
-// HTTP y WebSocket comparten el mismo servidor y puerto (Render solo expone uno)
-const servidor = http.createServer(app);
-require('./Services/websocket').iniciar(servidor);
-servidor.listen(PORT, () => { console.log(`Servidor Rampify en http://localhost:${PORT}`); require('./Services/mantenimiento').iniciar(); });
+app.listen(PORT, () => { console.log(`Servidor Rampify en http://localhost:${PORT}`); require('./Services/mantenimiento').iniciar(); });

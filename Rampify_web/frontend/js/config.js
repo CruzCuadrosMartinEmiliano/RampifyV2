@@ -2,8 +2,7 @@
 window.Rampify = window.Rampify || {};
 Rampify.CONFIG = {
   API_BASE_URL: window.RAMPIFY_API_BASE_URL || '',   // URL pública de Render al publicar
-  WS_URL: window.RAMPIFY_WS_URL || '',   
-  USE_MOCK: false,                           
+  USE_MOCK: false,                           // ← poner en false cuando exista el backend
   TIMEOUT_MS: 5000,
   SESSION_IDLE_MS: 30 * 60 * 1000,           // RNF-SEG-04: expiración por inactividad (debe coincidir con INACTIVIDAD_MIN del backend)
   SESSION_PING_MS: 5 * 60 * 1000,            // mientras el actor trabaja, renueva la sesión como máximo cada 5 min
@@ -36,20 +35,20 @@ Rampify.CONFIG = {
   NAV: {
     'Empleado de la asociación': [
       { key: 'dashboard', label: 'Dashboard', href: 'inicio.html' },
-      { key: 'reportes',  label: 'Reportes', href: 'reportes.html' },  
-      { key: 'cuenta',    label: 'Mi cuenta', href: 'perfil.html' },   
+      { key: 'reportes',  label: 'Reportes', href: 'reportes.html' },   // RF_10, RF_11
+      { key: 'cuenta',    label: 'Mi cuenta', href: 'perfil.html' },   // RF_15 a RF_19
     ],
     'Administrador del sistema': [
       { key: 'dashboard',   label: 'Dashboard', href: 'inicio.html' },
-      { key: 'reportes',    label: 'Reportes', href: 'reportes.html' },  
-      { key: 'solicitudes', label: 'Solicitudes de eliminación', href: 'solicitudes.html' },
-      { key: 'sol-empleados', label: 'Solicitudes de empleados', href: 'solicitudes-empleados.html' },  
-      { key: 'empleados',   label: 'Empleados', href: 'empleados.html' },  
-      { key: 'admins',      label: 'Administradores', href: 'administradores.html' },           
-      { key: 'catalogos',   label: 'Catálogos', href: 'catalogos.html' },                
-      { key: 'moderacion',  label: 'Moderación de usuarios', href: 'moderacion.html' },   
-      { key: 'denuncias',   label: 'Denuncias de usuarios', href: 'denuncias.html' },      
-      { key: 'cuenta',    label: 'Mi cuenta', href: 'perfil.html' },   
+      { key: 'reportes',    label: 'Reportes', href: 'reportes.html' },  // RF_10, RF_13
+      { key: 'solicitudes', label: 'Solicitudes de eliminación', href: 'solicitudes.html' },// RF_12
+      { key: 'sol-empleados', label: 'Solicitudes de empleados', href: 'solicitudes-empleados.html' },   // RF_21
+      { key: 'empleados',   label: 'Empleados', href: 'empleados.html' },   // RF_22, RF_23
+      { key: 'admins',      label: 'Administradores', href: 'administradores.html' },           // RF_24
+      { key: 'catalogos',   label: 'Catálogos', href: 'catalogos.html' },                 // RF_25 a RF_27
+      { key: 'moderacion',  label: 'Moderación de usuarios', href: 'moderacion.html' },    // RF_28 a RF_30
+      { key: 'denuncias',   label: 'Denuncias de usuarios', href: 'denuncias.html' },      // RF_32
+      { key: 'cuenta',    label: 'Mi cuenta', href: 'perfil.html' },   // RF_15 a RF_19
     ],
   },
   /* Descarga de la app móvil. Con null se muestra "Próximamente". */
