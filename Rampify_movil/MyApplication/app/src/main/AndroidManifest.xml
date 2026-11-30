@@ -30,9 +30,6 @@
 
 
         <activity
-            android:name=".NotificacionesActivity"
-            android:exported="false" />
-        <activity
             android:name=".RecuperarPasswordActivity"
             android:exported="false" />
         <activity

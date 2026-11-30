@@ -16,60 +16,47 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="4dp"
-            android:text="← Volver"
+            android:text="@string/back"
             style="@style/Rampify.Link" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Configuración de la cuenta"
+            android:text="@string/account_settings"
             style="@style/Rampify.Title" />
 
         <TextView
-            android:id="@+id/tvCorreoActual"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp"
-            android:text="Correo: usuario@correo.com"
-            style="@style/Rampify.Subtitle" />
-
-        <!-- Opciones -->
-        <TextView
-            android:id="@+id/opCambiarCorreo"
-            android:text="Cambiar correo"
+            android:layout_marginBottom="4dp"
+            android:text="@string/app_language"
             style="@style/Rampify.MenuItem" />
 
-        <!-- Formulario correo (oculto) -->
-        <LinearLayout
-            android:id="@+id/formCorreo"
+        <RadioGroup
+            android:id="@+id/rgIdioma"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical"
-            android:visibility="gone">
+            android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/etNuevoCorreo"
-                android:layout_width="match_parent"
+            <RadioButton
+                android:id="@+id/rbIdiomaEspanol"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:hint="Nuevo correo"
-                android:inputType="textEmailAddress"
-                style="@style/Rampify.EditText" />
+                android:layout_weight="1"
+                android:text="@string/spanish" />
 
-            <Button
-                android:id="@+id/btnGuardarCorreo"
-                android:layout_width="match_parent"
+            <RadioButton
+                android:id="@+id/rbIdiomaIngles"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Guardar correo"
-                style="@style/Widget.Rampify.Button.Action" />
-        </LinearLayout>
+                android:layout_weight="1"
+                android:text="@string/english" />
+        </RadioGroup>
 
         <TextView
             android:id="@+id/opCambiarPassword"
-            android:text="Cambiar contraseña"
+            android:text="@string/change_password"
             style="@style/Rampify.MenuItem" />
 
         <!-- Formulario contraseña (oculto) -->
@@ -85,7 +72,7 @@
                 android:id="@+id/etPasswordActual"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Contraseña actual"
+                android:hint="@string/current_password"
                 android:inputType="textPassword"
                 style="@style/Rampify.EditText" />
 
@@ -94,7 +81,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:hint="Nueva contraseña (mínimo 8)"
+                android:hint="@string/new_password_minimum"
                 android:inputType="textPassword"
                 style="@style/Rampify.EditText" />
 
@@ -103,13 +90,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Guardar contraseña"
+                android:text="@string/save_password"
                 style="@style/Widget.Rampify.Button.Action" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/opCerrarSesion"
-            android:text="Cerrar sesión"
+            android:text="@string/logout"
             style="@style/Rampify.MenuItem" />
 
         <TextView
@@ -117,7 +104,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Tienes una solicitud de eliminación pendiente."
+            android:text="@string/deletion_pending"
             android:visibility="gone"
             style="@style/Rampify.Subtitle" />
 
@@ -126,7 +113,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Cancelar eliminación de cuenta"
+            android:text="@string/cancel_account_deletion"
             android:visibility="gone"
             style="@style/Widget.Rampify.Button.Secondary" />
 
@@ -135,7 +122,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:text="Solicitar eliminación de cuenta"
+            android:text="@string/request_account_deletion"
             style="@style/Widget.Rampify.Button.Delete" />
 
     </LinearLayout>

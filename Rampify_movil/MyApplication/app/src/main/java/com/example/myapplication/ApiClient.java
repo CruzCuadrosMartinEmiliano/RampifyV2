@@ -80,6 +80,19 @@ public class ApiClient {
         get("/api/v1/reportes/historial?pagina=" + page, callback);
     }
 
+    public void changePassword(String currentPassword, String newPassword, Callback callback) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("actual", currentPassword);
+            body.put("nueva", newPassword);
+            body.put("confirmacion", newPassword);
+        } catch (Exception exception) {
+            callback.onComplete(false, 0, new JSONObject());
+            return;
+        }
+        post("/api/v1/perfil/contrasena", body, callback);
+    }
+
     public void reportDetail(int reportId, Callback callback) {
         get("/api/v1/reportes/" + reportId, callback);
     }

@@ -36,7 +36,8 @@ public class ReporteAdapter extends ArrayAdapter<Reporte> {
 
         tvTipo.setText(r.getTipo());
         tvEstado.setText(r.getEstado());
-        tvDireccion.setText(r.getDireccion() + " · " + r.getZona());
+        tvDireccion.setText(getContext().getString(R.string.report_coordinates,
+                r.getLat(), r.getLng()));
         tvFolio.setText(r.getFolio() + " · " + r.getFecha());
 
         int fondo = R.drawable.bg_status_pending;

@@ -76,9 +76,15 @@ public class ReporteRepository {
                 values.put("descripcion", descripciones.containsKey(folio)
                         ? descripciones.get(folio) : "");
                 values.put("direccion", "Ubicacion reportada");
-                values.put("zona", "Ciudad de Mexico");
-                values.put("latitud", latitudes.containsKey(folio) ? latitudes.get(folio) : 0.0);
-                values.put("longitud", longitudes.containsKey(folio) ? longitudes.get(folio) : 0.0);
+                double latitud = item.has("latitud")
+                        ? item.optDouble("latitud")
+                        : latitudes.containsKey(folio) ? latitudes.get(folio) : 0.0;
+                double longitud = item.has("longitud")
+                        ? item.optDouble("longitud")
+                        : longitudes.containsKey(folio) ? longitudes.get(folio) : 0.0;
+                values.put("zona", "");
+                values.put("latitud", latitud);
+                values.put("longitud", longitud);
                 values.put("fecha", item.optString("fecha", ""));
                 values.put("foto_uri", fotos.get(folio));
                 writable.insert("report_cache", null, values);
@@ -103,7 +109,7 @@ public class ReporteRepository {
                             String fotoUri, double lat, double lng) {
         String fecha = new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.US).format(new Date());
         Reporte reporte = new Reporte(serverId, folio, tipo, descripcion, Reporte.PENDIENTE,
-                "Ubicación reportada", fecha, "Ciudad de México", lat, lng, fotoUri);
+                "Ubicación reportada", fecha, "", lat, lng, fotoUri);
         ContentValues values = new ContentValues();
         values.put("server_id", serverId);
         values.put("folio", reporte.getFolio());
