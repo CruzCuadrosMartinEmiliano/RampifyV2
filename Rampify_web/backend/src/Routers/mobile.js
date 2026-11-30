@@ -105,6 +105,29 @@ router.post('/auth/login', async (req, res, next) => {
 router.post('/auth/logout', userAuth, (req, res) => res.json({ ok: true }));
 router.get('/auth/me', userAuth, (req, res) => res.json({ ok: true, usuario: req.usuarioDetalle }));
 
+router.post('/perfil/contrasena', userAuth, async (req, res, next) => {
+  try {
+    const { actual, nueva, confirmacion } = req.body || {};
+    if (typeof actual !== 'string' || !actual) return fail(res, 400, 'PASSWORD_REQUIRED');
+    const [filas] = await db.query(
+      'SELECT contrasena_hash FROM usuario WHERE id_usuario = ?',
+      [req.usuario.id]
+    );
+    const hash = filas[0] && filas[0].contrasena_hash;
+    if (!hash || !await bcrypt.compare(actual, hash)) return fail(res, 403, 'WRONG_PASSWORD');
+    if (!contrasenaValida(nueva)) return fail(res, 400, 'PASSWORD_RULES');
+    if (nueva !== confirmacion) return fail(res, 400, 'PASSWORD_MISMATCH');
+    if (await bcrypt.compare(nueva, hash)) return fail(res, 409, 'SAME_PASSWORD');
+    await db.query(
+      'UPDATE usuario SET contrasena_hash = ? WHERE id_usuario = ?',
+      [await bcrypt.hash(nueva, 10), req.usuario.id]
+    );
+    res.json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Catálogo que utiliza el formulario móvil
 router.get('/catalogos/tipos-problema', userAuth, async (req, res, next) => {
   try {
@@ -184,6 +207,7 @@ router.get('/reportes/historial', userAuth, async (req, res, next) => {
     const [[{ total }]] = await db.query(`SELECT COUNT(*) AS total FROM reporte r WHERE ${whereSql}`, params);
     const [reportes] = await db.query(
       `SELECT r.id_reporte AS id, r.folio, t.nombre AS tipo, e.nombre AS estado,
+              r.latitud, r.longitud,
               DATE_FORMAT(r.fecha_creacion, '%Y-%m-%d %H:%i') AS fecha
          FROM reporte r JOIN tipo_problema t ON t.id_tipo_problema = r.id_tipo_problema
          JOIN estado_reporte e ON e.id_estado_reporte = r.id_estado_reporte
